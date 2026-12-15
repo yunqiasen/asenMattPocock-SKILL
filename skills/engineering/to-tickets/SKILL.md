@@ -68,7 +68,7 @@ State the publication destination and execution scope as a progress update, not 
 Publish the tickets derived from the approved scope to the tracker chosen at the start of this skill, unless the user requested drafts only. No separate publication approval is needed for the authorized workflow. The tickets are the same either way, only the shape of the blocking edges changes:
 
 - **Local files** → write one file per ticket under `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01` in dependency order (blockers first). Each file's "Blocked by" lists the numbers/titles it depends on. Use the per-ticket file template below: one ticket per file, never a single combined file.
-- **GitHub** → publish one issue per ticket in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers. Use GitHub's native blocking or sub-issue relationship where available; otherwise set each ticket's "Blocked by" to the blocking issues. Apply a `ready-for-agent` label when that label already exists on the repository; skip labelling rather than creating labels.
+- **GitHub** → publish one issue per ticket in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers. Use GitHub's native blocking relationship where available; otherwise set each ticket's "Blocked by" to the blocking issues. If the source was an existing issue, make each ticket its sub-issue when supported (see `references/github-tracker.md`). Apply a `ready-for-agent` label when that label already exists on the repository; skip labelling rather than creating labels.
 
 Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
 
@@ -91,9 +91,9 @@ Do NOT close or modify any parent issue.
 
 <issue-template>
 
-## Parent
+## Parent (optional)
 
-A reference to the parent issue on the tracker (if the source was an existing issue, otherwise omit this section).
+The parent issue's title followed by its reference on the tracker (if the source was an existing issue, otherwise omit this section).
 
 ## What to build
 
@@ -106,7 +106,7 @@ The end-to-end behaviour this ticket makes work, from the user's perspective, no
 
 ## Blocked by
 
-- A reference to each blocking ticket, or "None (can start immediately)".
+- A reference to each blocking ticket, or "None (can start immediately)". Omit this section when blockers were set as native edges.
 
 </issue-template>
 

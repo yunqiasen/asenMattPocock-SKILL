@@ -59,7 +59,7 @@ MattPocock-Fork 二开分支，日常开发分支，也是安装源
 - 上游更新后，只检查本项目保留的 15 个 Skill；逐个决定是否移植
 - 上游新增或删除 Skill，不自动改变本项目的 15 个 Skill 清单
 
-当前上游审查基线：`5b15a47`，审查日期：`2026-08-24`。该基线表示上游内容已检查到此提交，不表示所有上游实现都已复制到 `MattPocock-Fork`。
+当前上游审查基线：`4cf254e`，审查日期：`2026-12-15`。该基线表示上游内容已检查到此提交，不表示所有上游实现都已复制到 `MattPocock-Fork`。
 
 ## 安装
 
@@ -389,7 +389,7 @@ git switch MattPocock-Fork
 以上一次 README 记录的审查基线为起点，先查看上游哪些文件发生变化：
 
 ```bash
-BASELINE=5b15a47
+BASELINE=4cf254e
 git diff --name-status "$BASELINE"..main -- \
   skills/engineering/ask-matt \
   skills/engineering/code-review \
